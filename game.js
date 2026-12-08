@@ -190,7 +190,7 @@ carregador.setDRACOLoader(dracoLoader);
 
 carregador.load(
 
-    './assets/cs_1.6_vip.glb',
+    './assets/sas__cs2_agent_model_blue.glb',
     
 
     function (gltf) {
@@ -506,6 +506,8 @@ window.addEventListener('keydown', function (evento) {
 
         tecla === 'd' ||
 
+        tecla === ' ' ||
+
         tecla.startsWith('arrow')
 
     ) {
@@ -551,6 +553,13 @@ window.addEventListener('blur', function () {
 
 const velocidade = 6;
 
+// Física do pulo
+const gravidade = 25;      // quanto maior, mais rápido ele cai
+const forcaPulo = 9;       // quanto maior, mais alto ele pula
+const alturaChao = 0;      // altura do chão (y)
+
+let velocidadeY = 0;       // velocidade vertical atual
+let noChao = true;         // só pode pular se estiver no chão
 
 // Limites do campo
 
